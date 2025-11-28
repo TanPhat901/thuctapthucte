@@ -1,0 +1,101 @@
+<?php
+// Biến $users và $tongNguoiDung đã được truyền từ AdminController::index()
+?>
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Quản trị viên - Nesty</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="/public/css/layout.css">
+</head>
+<body>
+    <div class="sidebar">
+        <div class="sidebar-header">
+            <a href="?mod=admin&act=index" class="logo-container">
+                <h4>Admin</h4>
+                <small>Control Panel</small>
+            </a>
+        </div>
+        <div class="sidebar-nav">
+            <div class="nav-item">
+                <a href="?mod=admin&act=index" class="nav-link active">
+                    Người dùng
+                </a>
+            </div>
+        </div>
+        <div class="sidebar-footer">
+            <div class="user-profile">
+                <div class="user-info">
+                    <h6><?= $_SESSION['user']['ten'] ?? 'Admin' ?></h6>
+                    <small>Quản trị viên</small>
+                </div>
+            </div>
+            <div class="user-actions">
+                <button class="btn-user-action" onclick="confirmLogout()">Đăng xuất</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="main-content">
+        <div class="top-bar px-3 py-2 border-bottom">
+            <h5 class="mb-0">Quản lý người dùng (<?= htmlspecialchars($tongNguoiDung ?? count($users)) ?>)</h5>
+        </div>
+
+        <div class="content-area p-3">
+            <table class="table table-bordered">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Tên</th>
+                        <th>Email</th>
+                        <th>SĐT</th>
+                        <th>Quyền</th>
+                        <th>Thao tác</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <?php foreach ($users as $user): ?>
+                    <tr>
+                        <td><?= htmlspecialchars($user['manguoidung']) ?></td>
+                        <td><?= htmlspecialchars($user['ten']) ?></td>
+                        <td><?= htmlspecialchars($user['email']) ?></td>
+                        <td><?= htmlspecialchars($user['sdt']) ?></td>
+                        <td>
+                            <form method="POST" action="?mod=admin&act=updateRole" class="d-flex">
+                                <input type="hidden" name="id" value="<?= $user['manguoidung'] ?>">
+                                <select name="role" class="form-select form-select-sm me-2">
+                                    <option value="Admin" <?= $user['tenquyen'] === 'Admin' ? 'selected' : '' ?>>Admin</option>
+                                    <option value="ShopOwner" <?= $user['tenquyen'] === 'ShopOwner' ? 'selected' : '' ?>>Chủ Shop</option>
+                                    <option value="Customer" <?= $user['tenquyen'] === 'Customer' ? 'selected' : '' ?>>Khách</option>
+                                </select>
+                                <button type="submit" class="btn btn-sm btn-primary">Lưu</button>
+                            </form>
+                        </td>
+                        <td>
+                            <button onclick="confirmDelete(<?= $user['manguoidung'] ?>)" class="btn btn-danger btn-sm">Xóa</button>
+                        </td>
+                    </tr>
+                    <?php endforeach; ?>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script>
+        function confirmLogout() {
+            if (confirm('Bạn có chắc chắn muốn đăng xuất?')) {
+                window.location.href = '?mod=auth&act=logout';
+            }
+        }
+
+        function confirmDelete(id) {
+            if (confirm('Bạn có chắc muốn xóa người dùng này?')) {
+                window.location.href = '?mod=admin&act=delete&id=' + id;
+            }
+        }
+    </script>
+</body>
+</html>

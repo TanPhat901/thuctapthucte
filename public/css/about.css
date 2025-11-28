@@ -1,0 +1,345 @@
+* {
+                        margin: 0;
+                        padding: 0;
+                        box-sizing: border-box;
+                    }
+
+                    body {
+                        font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+                        line-height: 1.6;
+                        color: #1a202c;
+                        background: linear-gradient(135deg, #ffeaa7 0%, #fab1a0 25%, #fd79a8 50%, #a29bfe 75%, #6c5ce7 100%);
+                        min-height: 100vh;
+                    }
+
+                    .nesty-main-container {
+                        max-width: 1200px;
+                        margin: 0 auto;
+                        padding: 2rem;
+                    }
+
+                    /* Hero Section */
+                    .nesty-hero-wrapper {
+                        background: rgba(255, 255, 255, 0.98);
+                        backdrop-filter: blur(20px);
+                        border-radius: 24px;
+                        padding: 4rem 3rem;
+                        margin-bottom: 3rem;
+                        box-shadow: 0 20px 40px rgba(255, 182, 193, 0.3);
+                        border: 2px solid rgba(255, 192, 203, 0.4);
+                    }
+
+                    .nesty-hero-layout {
+                        display: grid;
+                        grid-template-columns: 1fr 1fr;
+                        gap: 4rem;
+                        align-items: center;
+                    }
+
+                    .nesty-hero-text h1 {
+                        font-size: 3.5rem;
+                        font-weight: 800;
+                        background: linear-gradient(135deg, #ff6b6b, #ffa726, #42a5f5);
+                        -webkit-background-clip: text;
+                        -webkit-text-fill-color: transparent;
+                        background-clip: text;
+                        margin-bottom: 1.5rem;
+                        line-height: 1.2;
+                    }
+
+                    .nesty-hero-text p {
+                        font-size: 1.1rem;
+                        color: #4a5568;
+                        margin-bottom: 1.5rem;
+                    }
+
+                    .nesty-hero-img {
+                        position: relative;
+                        border-radius: 20px;
+                        overflow: hidden;
+                        box-shadow: 0 15px 35px rgba(255, 105, 135, 0.2);
+                    }
+
+                    .nesty-hero-img img {
+                        width: 100%;
+                        height: 400px;
+                        object-fit: cover;
+                        transition: transform 0.6s ease;
+                    }
+
+                    .nesty-hero-img:hover img {
+                        transform: scale(1.05);
+                    }
+
+                    /* Features Grid */
+                    .nesty-features-container {
+                        display: grid;
+                        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+                        gap: 2rem;
+                        margin: 4rem 0;
+                    }
+
+                    .nesty-feature-item {
+                        background: rgba(255, 255, 255, 0.95);
+                        backdrop-filter: blur(10px);
+                        padding: 2.5rem;
+                        border-radius: 20px;
+                        text-align: center;
+                        transition: all 0.4s ease;
+                        border: 2px solid rgba(255, 192, 203, 0.3);
+                        position: relative;
+                        overflow: hidden;
+                        box-shadow: 0 10px 30px rgba(255, 182, 193, 0.2);
+                    }
+
+                    .nesty-feature-item::before {
+                        content: '';
+                        position: absolute;
+                        top: 0;
+                        left: -100%;
+                        width: 100%;
+                        height: 100%;
+                        background: linear-gradient(90deg, transparent, rgba(255, 192, 203, 0.4), transparent);
+                        transition: left 0.6s ease;
+                    }
+
+                    .nesty-feature-item:hover::before {
+                        left: 100%;
+                    }
+
+                    .nesty-feature-item:hover {
+                        transform: translateY(-10px);
+                        box-shadow: 0 20px 50px rgba(255, 105, 135, 0.3);
+                        border-color: rgba(255, 105, 135, 0.5);
+                    }
+
+                    .nesty-feature-item i {
+                        font-size: 3rem;
+                        margin-bottom: 1.5rem;
+                        background: linear-gradient(135deg, #ff6b6b, #ffa726, #42a5f5);
+                        -webkit-background-clip: text;
+                        -webkit-text-fill-color: transparent;
+                    }
+
+                    .nesty-feature-item h3 {
+                        font-size: 1.5rem;
+                        font-weight: 700;
+                        margin-bottom: 1rem;
+                        color: #2d3748;
+                    }
+
+                    .nesty-feature-item p {
+                        color: #4a5568;
+                    }
+
+                    /* Highlights Section */
+                    .nesty-highlights-wrapper {
+                        background: rgba(255, 255, 255, 0.98);
+                        backdrop-filter: blur(20px);
+                        border-radius: 24px;
+                        padding: 4rem 3rem;
+                        margin: 3rem 0;
+                        border: 2px solid rgba(255, 192, 203, 0.4);
+                        box-shadow: 0 15px 35px rgba(255, 182, 193, 0.2);
+                    }
+
+                    .nesty-highlights-grid {
+                        display: grid;
+                        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+                        gap: 3rem;
+                        margin-top: 3rem;
+                    }
+
+                    .nesty-highlight-card {
+                        display: flex;
+                        align-items: flex-start;
+                        gap: 1.5rem;
+                        padding: 2rem;
+                        border-radius: 16px;
+                        background: linear-gradient(135deg, rgba(255, 182, 193, 0.1), rgba(255, 192, 203, 0.15));
+                        transition: all 0.3s ease;
+                        border: 1px solid rgba(255, 192, 203, 0.3);
+                    }
+
+                    .nesty-highlight-card:hover {
+                        transform: translateX(5px);
+                        background: linear-gradient(135deg, rgba(255, 105, 135, 0.15), rgba(255, 182, 193, 0.2));
+                        box-shadow: 0 8px 25px rgba(255, 105, 135, 0.2);
+                    }
+
+                    .nesty-highlight-card i {
+                        font-size: 1.5rem;
+                        color: #ff6b6b;
+                        margin-top: 0.25rem;
+                    }
+
+                    /* Mission Vision Section */
+                    .nesty-mission-vision-wrapper {
+                        display: grid;
+                        grid-template-columns: 1fr 1fr;
+                        gap: 4rem;
+                        margin: 4rem 0;
+                    }
+
+                    .nesty-mission-box,
+                    .nesty-vision-box {
+                        background: rgba(255, 255, 255, 0.98);
+                        backdrop-filter: blur(20px);
+                        padding: 3rem;
+                        border-radius: 24px;
+                        border: 2px solid rgba(255, 192, 203, 0.4);
+                        position: relative;
+                        overflow: hidden;
+                        box-shadow: 0 15px 35px rgba(255, 182, 193, 0.2);
+                    }
+
+                    .nesty-mission-box::before,
+                    .nesty-vision-box::before {
+                        content: '';
+                        position: absolute;
+                        top: 0;
+                        left: 0;
+                        right: 0;
+                        height: 4px;
+                        background: linear-gradient(90deg, #ff6b6b, #ffa726, #42a5f5);
+                    }
+
+                    .nesty-mission-box h3,
+                    .nesty-vision-box h3 {
+                        font-size: 2rem;
+                        font-weight: 700;
+                        margin-bottom: 1.5rem;
+                        color: #2d3748;
+                    }
+
+                    .nesty-mission-box p,
+                    .nesty-vision-box p {
+                        font-size: 1.1rem;
+                        color: #4a5568;
+                        line-height: 1.7;
+                    }
+
+                    /* Commitment Section */
+                    .nesty-commitment-wrapper {
+                        background: rgba(255, 255, 255, 0.98);
+                        backdrop-filter: blur(20px);
+                        border-radius: 24px;
+                        padding: 4rem 3rem;
+                        text-align: center;
+                        border: 2px solid rgba(255, 192, 203, 0.4);
+                        margin: 3rem 0;
+                        box-shadow: 0 15px 35px rgba(255, 182, 193, 0.2);
+                    }
+
+                    .nesty-commitment-wrapper h3 {
+                        font-size: 2.5rem;
+                        font-weight: 800;
+                        background: linear-gradient(135deg, #ff6b6b, #ffa726, #42a5f5);
+                        -webkit-text-fill-color: transparent;
+                        margin-bottom: 2rem;
+                    }
+
+                    .nesty-commitment-wrapper p {
+                        font-size: 1.2rem;
+                        color: #4a5568;
+                        line-height: 1.8;
+                        max-width: 800px;
+                        margin: 0 auto;
+                    }
+
+                    /* CTA Button */
+                    .nesty-cta-btn {
+                        display: inline-flex;
+                        align-items: center;
+                        gap: 0.5rem;
+                        background: linear-gradient(135deg, #ff6b6b, #ffa726);
+                        color: white;
+                        padding: 1rem 2rem;
+                        border-radius: 50px;
+                        text-decoration: none;
+                        font-weight: 600;
+                        font-size: 1.1rem;
+                        transition: all 0.3s ease;
+                        box-shadow: 0 8px 25px rgba(255, 107, 107, 0.4);
+                        margin-top: 2rem;
+                    }
+
+                    .nesty-cta-btn:hover {
+                        transform: translateY(-2px);
+                        box-shadow: 0 12px 35px rgba(255, 107, 107, 0.5);
+                        color: white;
+                        text-decoration: none;
+                        background: linear-gradient(135deg, #ff5252, #ff9800);
+                    }
+
+                    /* Responsive Design */
+                    @media (max-width: 768px) {
+                        .nesty-main-container {
+                            padding: 1rem;
+                        }
+
+                        .nesty-hero-layout {
+                            grid-template-columns: 1fr;
+                            gap: 2rem;
+                        }
+
+                        .nesty-hero-text h1 {
+                            font-size: 2.5rem;
+                        }
+
+                        .nesty-hero-wrapper,
+                        .nesty-highlights-wrapper,
+                        .nesty-commitment-wrapper {
+                            padding: 2rem 1.5rem;
+                        }
+
+                        .nesty-mission-vision-wrapper {
+                            grid-template-columns: 1fr;
+                            gap: 2rem;
+                        }
+
+                        .nesty-mission-box,
+                        .nesty-vision-box {
+                            padding: 2rem;
+                        }
+
+                        .nesty-highlights-grid {
+                            grid-template-columns: 1fr;
+                        }
+
+                        .nesty-highlight-card {
+                            padding: 1.5rem;
+                        }
+                    }
+
+                    /* Animations */
+                    @keyframes fadeInUp {
+                        from {
+                            opacity: 0;
+                            transform: translateY(30px);
+                        }
+
+                        to {
+                            opacity: 1;
+                            transform: translateY(0);
+                        }
+                    }
+
+                    .nesty-hero-wrapper,
+                    .nesty-feature-item,
+                    .nesty-mission-box,
+                    .nesty-vision-box {
+                        animation: fadeInUp 0.6s ease-out;
+                    }
+
+                    .nesty-feature-item:nth-child(1) {
+                        animation-delay: 0.1s;
+                    }
+
+                    .nesty-feature-item:nth-child(2) {
+                        animation-delay: 0.2s;
+                    }
+
+                    .nesty-feature-item:nth-child(3) {
+                        animation-delay: 0.3s;
+                    }
